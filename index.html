@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Sales Automation Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Demo Mode Banner -->
+    <div class="demo-banner hidden" id="demoBanner">
+        <div class="container">
+            <div class="demo-banner__content">
+                <span class="demo-banner__text">🎯 Demo Mode - Explore all features with sample data</span>
+                <div class="demo-banner__actions">
+                    <button class="btn btn--outline btn--sm" id="exitDemoBtn">Exit Demo</button>
+                    <button class="btn btn--primary btn--sm" id="signupFromDemoBtn">Sign Up Now</button>
+                </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="header__logo">
+                    <h2>SalesAI Pro</h2>
+                </div>
+                <nav class="header__nav" id="mainNav">
+                    <a href="#" data-page="landing" class="nav-link">Home</a>
+                    <a href="#" data-page="dashboard" class="nav-link hidden">Dashboard</a>
+                    <a href="#" data-page="campaigns" class="nav-link hidden">Campaigns</a>
+                    <a href="#" data-page="analytics" class="nav-link hidden">Analytics</a>
+                    <a href="#" data-page="prospects" class="nav-link hidden">Prospects</a>
+                </nav>
+                <div class="header__actions">
+                    <button class="btn btn--outline" id="loginBtn">Login</button>
+                    <button class="btn btn--primary" id="signupBtn">Start Free Trial</button>
+                    <div class="user-menu hidden" id="userMenu">
+                        <span class="user-name">John Doe</span>
+                        <button class="btn btn--outline btn--sm" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Landing Page -->
+    <main class="page" id="landingPage">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero__content">
+                    <div class="hero__text">
+                        <h1>Automate Your LinkedIn Outreach with AI</h1>
+                        <p class="hero__subtitle">Generate personalized messages, manage campaigns, and track results with our intelligent sales automation platform.</p>
+                        <div class="hero__actions">
+                            <button class="btn btn--primary btn--lg" id="heroSignupBtn">Start Free Trial</button>
+                            <button class="btn btn--secondary btn--lg" id="watchDemoBtn">
+                                <span class="btn-icon" source src="video (2).mp4">🎯</span>
+                                Watch Demo
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero__visual">
+                        <div class="hero__placeholder">
+                            <div class="placeholder-3d">
+                                <div class="cube"></div>
+                                <div class="cube"></div>
+                                <div class="cube"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2 class="features__title">Why Choose SalesAI Pro?</h2>
+                <div class="features__grid">
+                    <div class="feature-card">
+                        <div class="feature-card__icon">🤖</div>
+                        <h3>AI-Powered Messages</h3>
+                        <p>Generate personalized outreach messages that convert better using advanced AI technology.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card__icon">📊</div>
+                        <h3>Campaign Analytics</h3>
+                        <p>Track your campaign performance with detailed analytics and insights to optimize your outreach.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card__icon">🎯</div>
+                        <h3>Smart Targeting</h3>
+                        <p>Find and target the right prospects based on industry, role, company size, and more.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login/Signup Page -->
+    <div class="page hidden" id="authPage">
+        <div class="auth-container">
+            <div class="auth-form" id="loginForm">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your account</p>
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Sign In</button>
+                </form>
+                <p class="auth-switch">Don't have an account? <a href="#" id="switchToSignup">Sign up</a></p>
+            </div>
+
+            <div class="auth-form hidden" id="signupForm">
+                <h2>Get Started</h2>
+                <p>Create your free account</p>
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" placeholder="Create a password" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Create Account</button>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="#" id="switchToLogin">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="page hidden" id="dashboardPage">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Dashboard</h1>
+                <div class="dashboard-actions">
+                    <button class="btn btn--outline" id="exportDataBtn">Export Data</button>
+                    <button class="btn btn--primary" id="createCampaignBtn">Create New Campaign</button>
+                </div>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card__icon">🎯</div>
+                    <div class="stat-card__value" id="totalCampaigns">4</div>
+                    <div class="stat-card__label">Total Campaigns</div>
+                    <div class="stat-card__change positive">+23%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__icon">👥</div>
+                    <div class="stat-card__value" id="totalProspects">89</div>
+                    <div class="stat-card__label">Total Prospects</div>
+                    <div class="stat-card__change positive">+15%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__icon">📧</div>
+                    <div class="stat-card__value" id="totalContacted">74</div>
+                    <div class="stat-card__label">Contacted</div>
+                    <div class="stat-card__change positive">+28%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__icon">💬</div>
+                    <div class="stat-card__value" id="responseRate">41.9%</div>
+                    <div class="stat-card__label">Response Rate</div>
+                    <div class="stat-card__change positive">+5.2%</div>
+                </div>
+            </div>
+
+            <!-- Quick Chart -->
+            <div class="dashboard-chart">
+                <div class="card">
+                    <div class="card__header">
+                        <h3>Campaign Performance</h3>
+                        <button class="btn btn--outline btn--sm" id="viewFullAnalytics">View Full Analytics</button>
+                    </div>
+                    <div class="card__body">
+                        <div class="chart-container" style="height: 300px; position: relative;">
+                            <canvas id="dashboardChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Campaigns -->
+            <div class="card">
+                <div class="card__header">
+                    <h3>Recent Campaigns</h3>
+                    <div class="card-actions">
+                        <input type="text" class="form-control search-input" placeholder="Search campaigns..." id="campaignSearch">
+                    </div>
+                </div>
+                <div class="card__body">
+                    <div id="campaignsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Campaigns Management Page -->
+    <div class="page hidden" id="campaignsPage">
+        <div class="container">
+            <div class="campaigns-header">
+                <h1>Campaigns Management</h1>
+                <div class="campaigns-actions">
+                    <input type="text" class="form-control search-input" placeholder="Search campaigns..." id="campaignsSearch">
+                    <select class="form-control" id="campaignsStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="paused">Paused</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                    <button class="btn btn--outline" id="bulkActionBtn">Bulk Actions</button>
+                    <button class="btn btn--primary" id="createCampaignBtn2">Create Campaign</button>
+                </div>
+            </div>
+
+            <div class="campaigns-grid" id="campaignsGrid"></div>
+        </div>
+    </div>
+
+    <!-- Analytics Dashboard -->
+    <div class="page hidden" id="analyticsPage">
+        <div class="container">
+            <div class="analytics-header">
+                <h1>Analytics Dashboard</h1>
+                <div class="analytics-controls">
+                    <div class="time-selector">
+                        <button class="btn btn--outline active" data-period="daily">Daily</button>
+                        <button class="btn btn--outline" data-period="weekly">Weekly</button>
+                        <button class="btn btn--outline" data-period="monthly">Monthly</button>
+                    </div>
+                    <button class="btn btn--outline" id="exportAnalyticsBtn">Export Report</button>
+                </div>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="analytics-metrics">
+                <div class="metric-card">
+                    <div class="metric-icon">📈</div>
+                    <div class="metric-value" id="avgEngagementScore">86%</div>
+                    <div class="metric-label">Avg Engagement Score</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">🚀</div>
+                    <div class="metric-value" id="monthlyGrowth">+23.7%</div>
+                    <div class="metric-label">Monthly Growth</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">💰</div>
+                    <div class="metric-value" id="avgConversionRate">20.9%</div>
+                    <div class="metric-label">Avg Conversion Rate</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">🏆</div>
+                    <div class="metric-value" id="topIndustry">FinTech</div>
+                    <div class="metric-label">Top Industry</div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid">
+                <div class="chart-panel">
+                    <h3>Response Trends</h3>
+                    <div class="chart-container" style="height: 400px; position: relative;">
+                        <canvas id="responseChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-panel">
+                    <h3>Industry Performance</h3>
+                    <div class="chart-container" style="height: 400px; position: relative;">
+                        <canvas id="industryChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-panel">
+                    <h3>Campaign Distribution</h3>
+                    <div class="chart-container" style="height: 400px; position: relative;">
+                        <canvas id="campaignChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-panel">
+                    <h3>Budget vs Spend</h3>
+                    <div class="chart-container" style="height: 400px; position: relative;">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Campaign Creation/Edit Page -->
+    <div class="page hidden" id="campaignPage">
+        <div class="container">
+            <div class="campaign-header">
+                <h1 id="campaignFormTitle">Create New Campaign</h1>
+                <button class="btn btn--outline" id="backToCampaigns">Back to Campaigns</button>
+            </div>
+
+            <div class="card">
+                <div class="card__body">
+                    <form id="campaignForm">
+                        <input type="hidden" name="campaignId" id="campaignId">
+                        
+                        <div class="form-group">
+                            <label class="form-label">Campaign Name *</label>
+                            <input type="text" class="form-control" name="name" placeholder="Enter campaign name" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Target Industry *</label>
+                                <select class="form-control" name="targetIndustry" required>
+                                    <option value="">Select Industry</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Company Size *</label>
+                                <select class="form-control" name="companySize" required>
+                                    <option value="">Select Size</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Target Roles *</label>
+                            <div class="checkbox-group" id="targetRoles"></div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Region *</label>
+                                <select class="form-control" name="region" required>
+                                    <option value="">Select Region</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Budget (USD)</label>
+                                <input type="number" class="form-control" name="budget" placeholder="Enter budget" min="0">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Brand Voice *</label>
+                            <div class="radio-group" id="brandVoice"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Product/Service Description *</label>
+                            <textarea class="form-control" name="productService" rows="4" placeholder="Describe your product or service..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Outreach Goals *</label>
+                            <div class="checkbox-group" id="outreachGoals"></div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn--primary" id="saveCampaignBtn">Create Campaign</button>
+                            <button type="button" class="btn btn--outline" id="cancelCampaign">Cancel</button>
+                            <button type="button" class="btn btn--outline btn--danger hidden" id="deleteCampaignBtn">Delete Campaign</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prospects Management Page -->
+    <div class="page hidden" id="prospectsPage">
+        <div class="container">
+            <div class="prospects-header">
+                <h1>Prospects Management</h1>
+                <div class="prospects-actions">
+                    <input type="text" class="form-control search-input" placeholder="Search prospects..." id="prospectsSearch">
+                    <button class="btn btn--outline" id="addProspectBtn">Add Prospect</button>
+                    <button class="btn btn--primary" id="generateMessagesBtn">Generate Messages</button>
+                </div>
+            </div>
+
+            <div class="prospects-filters">
+                <select class="form-control" id="campaignFilter">
+                    <option value="">All Campaigns</option>
+                </select>
+                <select class="form-control" id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="contacted">Contacted</option>
+                    <option value="responded">Responded</option>
+                </select>
+                <select class="form-control" id="engagementFilter">
+                    <option value="">All Engagement</option>
+                    <option value="high">High (80+)</option>
+                    <option value="medium">Medium (60-79)</option>
+                    <option value="low">Low (<60)</option>
+                </select>
+            </div>
+
+            <div id="prospectsList" class="prospects-grid"></div>
+        </div>
+    </div>
+
+    <!-- Message Composer Modal -->
+    <div class="modal hidden" id="messageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>AI Message Composer</h3>
+                <button class="modal-close" id="closeMessageModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="prospect-info" id="modalProspectInfo"></div>
+                <div class="form-group">
+                    <label class="form-label">Message Type</label>
+                    <select class="form-control" id="messageType">
+                        <option value="connection">Connection Request</option>
+                        <option value="follow-up">Follow-up Message</option>
+                        <option value="demo">Demo Request</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Generated Message</label>
+                    <textarea class="form-control" id="generatedMessage" rows="6"></textarea>
+                </div>
+                <div class="message-actions">
+                    <button class="btn btn--outline" id="regenerateBtn">Regenerate</button>
+                    <button class="btn btn--primary" id="sendMessageBtn">Send Message</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal hidden" id="confirmModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="confirmTitle">Confirm Action</h3>
+                <button class="modal-close" id="closeConfirmModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Are you sure you want to proceed?</p>
+                <div class="modal-actions">
+                    <button class="btn btn--outline" id="cancelConfirmBtn">Cancel</button>
+                    <button class="btn btn--danger" id="confirmActionBtn">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div class="toast hidden" id="toast">
+        <div class="toast-content">
+            <span class="toast-message"></span>
+            <button class="toast-close">&times;</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
